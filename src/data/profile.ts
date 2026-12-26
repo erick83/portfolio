@@ -109,12 +109,12 @@ export const profile = {
       period: { en: 'Aug 2025 – Nov 2026', es: 'Ago 2025 – Nov 2026' },
       highlights: {
         en: [
-          'Maintain and evolve an enterprise ecosystem of 4 integrated applications supporting commercial fruit export operations across web, backend microservices, and mobile.',
+          'Maintained and evolved an enterprise ecosystem of 4 integrated applications supporting commercial fruit export operations across web, backend microservices, and mobile.',
           'Implemented Clean Architecture REST APIs in Node.js/TypeScript with SQL Server, asynchronous Puppeteer PDF processing via Azure Queues, and automated WhatsApp Business API alerts.',
           'Scaled a React Native (Expo) app with offline-first Redux persistence, GPS-tracked field visits, media capture, deep linking, and Azure AD B2C SSO (OAuth2 + PKCE).',
         ],
         es: [
-          'Mantengo y evoluciono un ecosistema empresarial de 4 aplicaciones integradas para operaciones comerciales de exportación frutícola en web, microservicios y móvil.',
+          'Mantuve y evolucioné un ecosistema empresarial de 4 aplicaciones integradas para operaciones comerciales de exportación frutícola en web, microservicios y móvil.',
           'Implementé APIs REST bajo Clean Architecture en Node.js/TypeScript con SQL Server, generación asíncrona de PDF con Puppeteer vía Azure Queues y alertas automáticas por WhatsApp Business API.',
           'Escalé una app React Native (Expo) con persistencia offline-first en Redux, visitas de campo con GPS, captura multimedia, deep linking y SSO vía Azure AD B2C (OAuth2 + PKCE).',
         ],
