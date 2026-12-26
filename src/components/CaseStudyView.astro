@@ -1,0 +1,247 @@
+---
+import { getImage } from 'astro:assets';
+import { translations, type Locale, getHomePath, getProjectPath } from '../data/i18n';
+import { profile } from '../data/profile';
+import { getAdjacentProjects, type ProjectItem } from '../data/projects';
+import ArchitectureDiagram from './ArchitectureDiagram';
+
+import medtrackAgendaImg from '../assets/projects/medtrack/hero-agenda-teaser.png';
+import posCajaImg from '../assets/projects/bisync-pos/caja.png';
+import posInventarioImg from '../assets/projects/bisync-pos/inventario.png';
+
+interface Props {
+  locale: Locale;
+  project: ProjectItem;
+}
+
+const { locale, project } = Astro.props;
+const t = translations[locale];
+const homeUrl = getHomePath(locale);
+const { prev, next } = getAdjacentProjects(project.slug);
+
+const screenshotMap = {
+  'medtrack-agenda': medtrackAgendaImg,
+  'pos-caja': posCajaImg,
+  'pos-inventario': posInventarioImg,
+} as const;
+
+const resolvedScreenshots = project.screenshots
+  ? await Promise.all(
+      project.screenshots.map(async (shot) => {
+        const asset = screenshotMap[shot.key as keyof typeof screenshotMap];
+        const opt = await getImage({ src: asset, width: 1280, format: 'webp' });
+        return {
+          src: opt.src,
+          alt: shot.alt[locale],
+          caption: shot.caption[locale],
+        };
+      })
+    )
+  : [];
+
+const demoSubject = encodeURIComponent(`Walkthrough / Demo Request: ${project.title} — BISync`);
+const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
+---
+
+<article class="max-w-[1440px] mx-auto px-5 md:px-7 py-10 md:py-16">
+  <!-- Back link -->
+  <a
+    href={`${homeUrl}#projects`}
+    class="inline-flex items-center gap-2 font-mono text-[12px] text-ink-secondary hover:text-signal transition-colors duration-200 ease-in-out mb-8 py-1"
+  >
+    <span aria-hidden="true">←</span>
+    <span>{t.projects.backToProjects}</span>
+  </a>
+
+  <!-- Header specification block -->
+  <header
+    class="border border-rule bg-paper-light/50 p-6 md:p-10 mb-10"
+    transition:name={`project-card-${project.slug}`}
+  >
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-7 border-b border-rule">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="font-mono text-[14px] font-bold text-ink-muted tabular-nums">{project.index} / 06</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-signal" aria-hidden="true"></span>
+        </div>
+        <h1 class="font-display font-bold text-[38px] md:text-[52px] leading-[1.03] tracking-[-0.025em] text-ink">
+          {project.title}
+        </h1>
+        <p class="text-[19px] md:text-[21px] text-ink-secondary mt-2">{project.tagline[locale]}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-signal hover:bg-signal-hover text-white text-[14px] font-semibold px-5 py-3 min-h-[46px] transition-colors duration-200 ease-in-out"
+          >
+            <span>{t.projects.liveSite}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        <a
+          href={demoMailto}
+          class={`inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-3 min-h-[46px] transition-colors duration-200 ease-in-out border ${
+            project.liveUrl
+              ? 'border-ink bg-paper text-ink hover:bg-ink hover:text-paper'
+              : 'border-signal bg-signal text-white hover:bg-signal-hover'
+          }`}
+        >
+          <span>{t.projects.requestWalkthrough}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-6 font-mono text-[12px]">
+      <div>
+        <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.roleLabel}</p>
+        <p class="text-ink mt-1 font-sans text-[14px] font-medium">{project.role[locale]}</p>
+      </div>
+      <div>
+        <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.statusLabel}</p>
+        <p class="text-ink mt-1 font-sans text-[14px] font-medium">
+          {project.liveUrl ? `${t.projects.liveSite} · ${t.projects.privateRepo}` : t.projects.privateRepo}
+        </p>
+      </div>
+      <div>
+        <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.stackLabel}</p>
+        <p class="text-ink mt-1">{project.primaryStack}</p>
+      </div>
+      {project.consolidates && project.consolidates.length > 0 && (
+        <div>
+          <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.consolidationLabel}</p>
+          <p class="text-ink-secondary mt-1">{project.consolidates.join(' · ')}</p>
+        </div>
+      )}
+    </div>
+  </header>
+
+  <!-- Visual showcase: Verified screenshots AND/OR authored Architecture Diagram -->
+  <section class="mb-14 space-y-12">
+    {resolvedScreenshots.length > 0 && (
+      <div>
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <h2 class="font-display font-bold text-[24px] md:text-[28px] text-ink">{t.projects.galleryTitle}</h2>
+          <span class="font-mono text-[11px] text-ink-muted border border-rule px-2.5 py-1 bg-paper-light">
+            {t.projects.screenshotBadge}
+          </span>
+        </div>
+
+        <div class={`grid grid-cols-1 gap-6 ${resolvedScreenshots.length > 1 ? 'md:grid-cols-2' : 'max-w-[1040px]'}`}>
+          {resolvedScreenshots.map((shot) => (
+            <figure class="border border-rule bg-paper-light/60 overflow-hidden">
+              <div class="bg-paper p-3 flex items-center justify-center">
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  class="w-full h-auto max-h-[520px] object-contain"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="px-4 py-3 border-t border-rule font-mono text-[11.5px] text-ink-secondary">
+                {shot.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {project.diagramKind && (
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <h2 class="font-display font-bold text-[24px] md:text-[28px] text-ink">{t.projects.architectureTitle}</h2>
+          <span class="font-mono text-[11px] text-ink-muted border border-rule px-2.5 py-1 bg-paper-light self-start">
+            {t.projects.diagramBadge}
+          </span>
+        </div>
+        <ArchitectureDiagram kind={project.diagramKind} locale={locale} />
+        <p class="font-mono text-[11px] text-ink-muted mt-3">{t.projects.diagramNote}</p>
+      </div>
+    )}
+  </section>
+
+  <!-- Technical deep-dive -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-14 border-b border-rule">
+    <div class="lg:col-span-5 space-y-8">
+      <div>
+        <h2 class="font-display font-bold text-[22px] md:text-[25px] text-ink mb-3">{t.projects.challengeTitle}</h2>
+        <p class="text-[15.5px] leading-relaxed text-ink-secondary">{project.challenge[locale]}</p>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-[22px] md:text-[25px] text-ink mb-3">{t.projects.architectureTitle}</h2>
+        <p class="text-[15.5px] leading-relaxed text-ink-secondary">{project.architectureSummary[locale]}</p>
+      </div>
+
+      <div class="border border-rule bg-paper-light/50 p-5 md:p-6">
+        <h3 class="font-mono text-[11.5px] font-bold uppercase tracking-[0.05em] text-ink mb-4">
+          {t.projects.guaranteesTitle}
+        </h3>
+        <ul class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-secondary">
+          {project.guarantees[locale].map((g) => (
+            <li class="flex items-start gap-2.5">
+              <span class="text-signal font-mono text-[12px] mt-0.5 shrink-0" aria-hidden="true">■</span>
+              <span>{g}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <h2 class="font-display font-bold text-[22px] md:text-[25px] text-ink mb-5">{t.projects.decisionsTitle}</h2>
+      <div class="border-t border-rule divide-y divide-rule">
+        {project.decisions.map((decision, idx) => (
+          <div class="py-5">
+            <div class="flex items-baseline gap-3 mb-1.5">
+              <span class="font-mono text-[12px] text-ink-muted tabular-nums">0{idx + 1}</span>
+              <h3 class="font-display font-bold text-[18px] md:text-[19px] text-ink">{decision.title[locale]}</h3>
+            </div>
+            <p class="text-[15px] leading-relaxed text-ink-secondary pl-7">{decision.detail[locale]}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-rule">
+        <h3 class="font-mono text-[11px] font-bold uppercase tracking-[0.05em] text-ink-muted mb-3">
+          {t.projects.stackLabel}
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <span class="font-mono text-[12px] text-ink border border-rule bg-paper-light/60 px-3 py-1.5">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adjacent project navigation -->
+  <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-10" aria-label={locale === 'es' ? 'Otros sistemas' : 'Other systems'}>
+    <a
+      href={getProjectPath(locale, prev.slug)}
+      class="group border border-rule bg-paper-light/40 hover:border-ink p-5 transition-colors duration-200 ease-in-out flex flex-col gap-1"
+    >
+      <span class="font-mono text-[11px] text-ink-muted">← {t.projects.prevProject}</span>
+      <span class="font-display font-bold text-[20px] text-ink group-hover:text-signal transition-colors duration-200 ease-in-out">
+        {prev.index} {prev.title}
+      </span>
+    </a>
+
+    <a
+      href={getProjectPath(locale, next.slug)}
+      class="group border border-rule bg-paper-light/40 hover:border-ink p-5 transition-colors duration-200 ease-in-out flex flex-col gap-1 sm:items-end sm:text-right"
+    >
+      <span class="font-mono text-[11px] text-ink-muted">{t.projects.nextProject} →</span>
+      <span class="font-display font-bold text-[20px] text-ink group-hover:text-signal transition-colors duration-200 ease-in-out">
+        {next.index} {next.title}
+      </span>
+    </a>
+  </nav>
+</article>

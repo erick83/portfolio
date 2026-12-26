@@ -1,0 +1,21 @@
+# Dependencies & build
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Impeccable local / runtime artifacts
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/

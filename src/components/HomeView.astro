@@ -1,0 +1,446 @@
+---
+import { getImage } from 'astro:assets';
+import { translations, type Locale, getProjectPath } from '../data/i18n';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import CopyEmailButton from './CopyEmailButton';
+import ProjectFilter from './ProjectFilter';
+
+import medtrackAgendaImg from '../assets/projects/medtrack/hero-agenda-teaser.png';
+import posCajaImg from '../assets/projects/bisync-pos/caja.png';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale];
+
+const optimizedMedtrack = await getImage({ src: medtrackAgendaImg, width: 960, format: 'webp' });
+const optimizedPos = await getImage({ src: posCajaImg, width: 960, format: 'webp' });
+
+const card01 = projects[0];
+const card02 = projects[1];
+const indexRows = projects.slice(2);
+
+const filterItems = projects.map((p) => {
+  let thumbSrc: string | undefined;
+  let thumbAlt: string | undefined;
+  if (p.slug === 'medtrack') {
+    thumbSrc = optimizedMedtrack.src;
+    thumbAlt = p.screenshots?.[0]?.alt[locale];
+  } else if (p.slug === 'bisync-pos') {
+    thumbSrc = optimizedPos.src;
+    thumbAlt = p.screenshots?.[0]?.alt[locale];
+  }
+  return {
+    slug: p.slug,
+    index: p.index,
+    title: p.title,
+    tagline: p.tagline[locale],
+    summary: p.summary[locale],
+    categories: p.categories,
+    primaryStack: p.primaryStack,
+    isPrivate: p.isPrivate,
+    liveUrl: p.liveUrl,
+    href: getProjectPath(locale, p.slug),
+    badgeText: p.screenshots ? t.projects.screenshotBadge : t.projects.diagramBadge,
+    thumbSrc,
+    thumbAlt,
+  };
+});
+
+const hiringMailto = `mailto:${profile.email}?subject=${encodeURIComponent(t.contact.hiringSubject)}`;
+const demoMailto = `mailto:${profile.email}?subject=${encodeURIComponent(t.contact.demoSubject)}`;
+---
+
+<!-- First viewport: Hardware Specification Booklet layout -->
+<section class="w-full border-b border-rule relative overflow-x-clip">
+  <div class="max-w-[1440px] mx-auto relative">
+    <!-- Subtle registration crosshairs -->
+    <span class="reg-cross hidden lg:block absolute top-4 left-4" aria-hidden="true"></span>
+    <span class="reg-cross hidden lg:block absolute top-4 right-4" aria-hidden="true"></span>
+
+    <!-- Main 2-zone asymmetric specification grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[440px]">
+      <!-- Left Masthead (~33%) -->
+      <div class="lg:col-span-4 px-5 md:px-7 py-6 lg:pt-9 lg:pb-5 flex flex-col justify-between lg:border-r border-rule">
+        <div>
+          <h1 class="font-display font-bold text-[46px] sm:text-[56px] lg:text-[56px] xl:text-[67px] leading-[1.0] tracking-[-0.025em] text-ink">
+            {profile.name}
+          </h1>
+
+          <p class="text-[17px] md:text-[18.5px] font-medium text-ink-secondary mt-2 leading-snug">
+            {t.hero.role}
+          </p>
+
+          <div class="mt-5 border border-rule-strong/70 bg-paper-light/40 px-3 py-2 font-mono text-[11px] md:text-[11.5px] font-medium tracking-[-0.01em] text-ink">
+            {t.hero.facts}
+          </div>
+
+          <div class="mt-4 space-y-0.5 font-mono text-[10.5px] tracking-[0.04em] text-[#6f6f6c] leading-relaxed">
+            <p>{t.hero.specLine1}</p>
+            <p>{t.hero.specLine2}</p>
+            <p>{t.hero.specLine3}</p>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2.5 bg-signal hover:bg-signal-hover text-white text-[15px] font-semibold px-5 py-2.5 min-h-[46px] transition-colors duration-200 ease-in-out"
+            >
+              <span>{t.hero.cta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <span class="font-mono text-[12px] text-ink-muted tabular-nums">{t.hero.indexTag}</span>
+          </div>
+        </div>
+
+        <p class="text-[14.5px] md:text-[15px] leading-[1.45] text-ink-secondary mt-5 max-w-[38ch]">
+          {t.hero.summary}
+        </p>
+      </div>
+
+      <!-- Right Showcase (~67%): 01 MedTrack.ve & 02 Bisync POS & ERP -->
+      <div class="lg:col-span-8 px-5 md:px-7 py-5 lg:py-6 grid grid-cols-1 md:grid-cols-2 gap-6 border-t lg:border-t-0 border-rule items-stretch">
+        <!-- Card 01: MedTrack.ve -->
+        <a
+          href={getProjectPath(locale, card01.slug)}
+          class="group border border-rule bg-paper-light/35 hover:border-ink transition-colors duration-200 ease-in-out flex flex-col justify-between overflow-hidden"
+          transition:name={`project-card-${card01.slug}`}
+        >
+          <div class="px-5 pt-4 pb-3 border-b border-rule/80">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-[22px] xl:text-[24px] leading-tight text-ink group-hover:text-signal transition-colors duration-200 ease-in-out">
+                  <span class="text-ink-muted font-mono text-[19px] mr-1.5 tabular-nums">{card01.index}</span>
+                  {card01.title}
+                </h2>
+                <p class="text-[14px] text-ink-secondary mt-0.5">{card01.tagline[locale]}</p>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-signal shrink-0 mt-2" aria-hidden="true"></span>
+            </div>
+            <p class="font-mono text-[11px] text-ink-muted mt-3">{card01.primaryStack}</p>
+          </div>
+          <div class="p-2 bg-paper relative overflow-hidden flex-1 flex items-center justify-center">
+            <img
+              src={card01.plateSrc}
+              alt="MedTrack.ve clinical system schematic plate"
+              class="w-full h-full object-contain max-h-[246px] transition-transform duration-300 ease-in-out group-hover:scale-[1.015]"
+              data-parallax="-0.14"
+            />
+          </div>
+        </a>
+
+        <!-- Card 02: Bisync POS & ERP -->
+        <a
+          href={getProjectPath(locale, card02.slug)}
+          class="group border border-rule bg-paper-light/35 hover:border-ink transition-colors duration-200 ease-in-out flex flex-col justify-between overflow-hidden"
+          transition:name={`project-card-${card02.slug}`}
+        >
+          <div class="px-5 pt-4 pb-3 border-b border-rule/80">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-[22px] xl:text-[24px] leading-tight text-ink group-hover:text-signal transition-colors duration-200 ease-in-out">
+                  <span class="text-ink-muted font-mono text-[19px] mr-1.5 tabular-nums">{card02.index}</span>
+                  {card02.title}
+                </h2>
+                <p class="text-[14px] text-ink-secondary mt-0.5">{card02.tagline[locale]}</p>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-signal shrink-0 mt-2" aria-hidden="true"></span>
+            </div>
+            <p class="font-mono text-[11px] text-ink-muted mt-3">{card02.primaryStack}</p>
+          </div>
+          <div class="p-2 bg-paper relative overflow-hidden flex-1 flex items-center justify-center">
+            <img
+              src={card02.plateSrc}
+              alt="Bisync POS and ERP local-first P2P sync schematic plate"
+              class="w-full h-full object-contain max-h-[246px] transition-transform duration-300 ease-in-out group-hover:scale-[1.015]"
+              data-parallax="0.14"
+            />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Index Rows: 03–06 -->
+    <div class="border-t border-rule divide-y divide-rule bg-paper">
+      {indexRows.map((proj) => (
+        <div class="index-accordion-item" data-expanded="false">
+          <button
+            type="button"
+            data-accordion-trigger
+            aria-expanded="false"
+            class="w-full px-5 md:px-7 py-2.5 md:py-3 flex items-center justify-between gap-4 text-left hover:bg-paper-light/60 transition-colors duration-200 ease-in-out min-h-[44px] cursor-pointer"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-0 min-w-0 flex-1">
+              <div class="flex items-center gap-3 sm:w-[34.6%] shrink-0">
+                <span class="font-mono text-[14px] text-ink-muted tabular-nums">{proj.index}</span>
+                <span class="font-display font-bold text-[17px] md:text-[18px] text-ink truncate">{proj.title}</span>
+              </div>
+              <p class="font-mono text-[12px] md:text-[12.5px] text-ink-secondary truncate sm:pl-3">
+                <span class="hidden sm:inline text-rule-strong mr-2">·</span>
+                {proj.tagline[locale]}
+              </p>
+            </div>
+            <svg
+              class="index-chevron w-4 h-4 text-signal shrink-0"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3.5 6L8 10.5L12.5 6" stroke-linecap="square" />
+            </svg>
+          </button>
+
+          <div class="index-accordion-panel bg-paper-light/55">
+            <div class="index-accordion-inner">
+              <div class="px-5 md:px-7 py-5 border-t border-rule/70 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8">
+                  <p class="text-[14.5px] leading-relaxed text-ink-secondary">{proj.summary[locale]}</p>
+                  <p class="font-mono text-[11px] text-ink-muted mt-3">{proj.primaryStack}</p>
+                </div>
+                <div class="lg:col-span-4 flex lg:justify-end">
+                  <a
+                    href={getProjectPath(locale, proj.slug)}
+                    class="inline-flex items-center gap-2 border border-ink bg-paper hover:bg-ink hover:text-paper text-ink text-[13.5px] font-semibold px-4 py-2.5 min-h-[44px] transition-colors duration-200 ease-in-out"
+                  >
+                    <span>{t.projects.openCaseStudy}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Flagship Applications Filterable Catalog (with real screenshots where verified) -->
+<section id="projects" class="max-w-[1440px] mx-auto px-5 md:px-7 py-16 md:py-24 border-b border-rule scroll-mt-24">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 md:mb-12 items-end">
+    <div class="lg:col-span-7">
+      <h2 class="font-display font-bold text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.02em] text-ink">
+        {t.projects.sectionTitle}
+      </h2>
+    </div>
+    <div class="lg:col-span-5">
+      <p class="text-[15.5px] leading-relaxed text-ink-secondary">{t.projects.sectionDesc}</p>
+    </div>
+  </div>
+
+  <ProjectFilter
+    client:visible
+    items={filterItems}
+    labels={{
+      all: t.projects.filterAll,
+      offline: t.projects.filterOffline,
+      realtime: t.projects.filterRealtime,
+      bi: t.projects.filterBi,
+      pos: t.projects.filterPos,
+      openCaseStudy: t.projects.openCaseStudy,
+      liveSite: t.projects.liveSite,
+      privateRepo: t.projects.privateRepo,
+    }}
+  />
+</section>
+
+<!-- Corporate Experience Timeline -->
+<section id="experience" class="max-w-[1440px] mx-auto px-5 md:px-7 py-16 md:py-24 border-b border-rule scroll-mt-24">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 items-end">
+    <div class="lg:col-span-6">
+      <h2 class="font-display font-bold text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.02em] text-ink">
+        {t.experience.sectionTitle}
+      </h2>
+    </div>
+    <div class="lg:col-span-6">
+      <p class="text-[15.5px] leading-relaxed text-ink-secondary">{t.experience.sectionDesc}</p>
+    </div>
+  </div>
+
+  <div class="border-t border-rule divide-y divide-rule">
+    {profile.experience.map((job) => (
+      <article class="py-7 md:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+        <div class="lg:col-span-4 flex flex-col gap-1">
+          <div class="flex items-center gap-2.5">
+            {job.current && <span class="w-2 h-2 rounded-full bg-signal shrink-0" aria-hidden="true"></span>}
+            <span class="font-mono text-[12px] font-medium text-ink-muted tabular-nums">{job.period[locale]}</span>
+          </div>
+          <h3 class="font-display font-bold text-[20px] md:text-[22px] text-ink leading-snug mt-0.5">{job.company}</h3>
+          <p class="text-[14px] font-medium text-ink-secondary">{job.role[locale]}</p>
+          <p class="font-mono text-[11px] text-ink-muted mt-0.5">{job.location[locale]}</p>
+        </div>
+
+        <div class="lg:col-span-8">
+          <ul class="space-y-2.5 text-[15px] leading-relaxed text-ink-secondary max-w-[68ch]">
+            {job.highlights[locale].map((point) => (
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[11px] text-signal mt-1.5 shrink-0" aria-hidden="true">—</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            {job.stack.map((tech) => (
+              <span class="font-mono text-[11px] text-ink-secondary border border-rule bg-paper-light/60 px-2.5 py-1">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<!-- Core Competencies, Education & Certifications -->
+<section id="stack" class="max-w-[1440px] mx-auto px-5 md:px-7 py-16 md:py-24 border-b border-rule scroll-mt-24">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 items-end">
+    <div class="lg:col-span-6">
+      <h2 class="font-display font-bold text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.02em] text-ink">
+        {t.experience.skillsTitle}
+      </h2>
+    </div>
+    <div class="lg:col-span-6">
+      <p class="text-[15.5px] leading-relaxed text-ink-secondary">{t.experience.skillsDesc}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule">
+    {profile.skills.map((group) => (
+      <div class="border-r border-b border-rule p-6 bg-paper-light/40">
+        <h3 class="font-mono text-[11.5px] font-bold tracking-[0.05em] uppercase text-ink mb-4">
+          {group.category[locale]}
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          {group.items.map((skill) => (
+            <span class="text-[13.5px] text-ink-secondary border border-rule/90 bg-paper px-2.5 py-1">
+              {skill}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Credentials row -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+    <div class="border border-rule bg-paper-light/50 p-6">
+      <h3 class="font-mono text-[11px] font-bold uppercase tracking-[0.05em] text-ink-muted mb-3">
+        {t.experience.educationTitle}
+      </h3>
+      <p class="font-display font-bold text-[18px] text-ink">{profile.education.degree}</p>
+      <p class="text-[14px] text-ink-secondary mt-1">{profile.education.subtitle[locale]}</p>
+      <p class="font-mono text-[11px] text-ink-muted mt-3">{profile.education.institution}</p>
+      <p class="font-mono text-[11px] text-ink-muted">{profile.education.location}</p>
+    </div>
+
+    <div class="border border-rule bg-paper-light/50 p-6">
+      <h3 class="font-mono text-[11px] font-bold uppercase tracking-[0.05em] text-ink-muted mb-3">
+        {t.experience.certificationsTitle}
+      </h3>
+      <div class="space-y-4">
+        {profile.certifications.map((cert) => (
+          <div>
+            <p class="font-display font-bold text-[16px] text-ink leading-snug">{cert.name}</p>
+            <p class="text-[13.5px] text-ink-secondary mt-0.5">{cert.detail[locale]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="border border-rule bg-paper-light/50 p-6">
+      <h3 class="font-mono text-[11px] font-bold uppercase tracking-[0.05em] text-ink-muted mb-3">
+        {t.experience.languagesTitle} &amp; {t.experience.methodologiesTitle}
+      </h3>
+      <div class="space-y-2 mb-4">
+        {profile.languages.map((lang) => (
+          <div class="flex items-center justify-between gap-2 text-[14px]">
+            <span class="font-semibold text-ink">{lang.name[locale]}</span>
+            <span class="font-mono text-[11.5px] text-ink-secondary">{lang.level[locale]}</span>
+          </div>
+        ))}
+      </div>
+      <div class="flex flex-wrap gap-1.5 pt-3 border-t border-rule/80">
+        {profile.methodologies.map((m) => (
+          <span class="font-mono text-[10.5px] text-ink-secondary bg-paper border border-rule px-2 py-0.5">
+            {m}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Direct Static Contact -->
+<section id="contact" class="max-w-[1440px] mx-auto px-5 md:px-7 py-16 md:py-24 scroll-mt-24">
+  <div class="border border-rule bg-paper-light/60 p-6 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-7">
+      <h2 class="font-display font-bold text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.02em] text-ink">
+        {t.contact.sectionTitle}
+      </h2>
+      <p class="text-[16px] leading-relaxed text-ink-secondary mt-3 max-w-[54ch]">
+        {t.contact.sectionDesc}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 mt-7">
+        <a
+          href={hiringMailto}
+          class="inline-flex items-center gap-2.5 bg-signal hover:bg-signal-hover text-white text-[14.5px] font-semibold px-5 py-3 min-h-[46px] transition-colors duration-200 ease-in-out"
+        >
+          <span>{t.contact.hiringCta}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href={demoMailto}
+          class="inline-flex items-center gap-2 border border-ink bg-paper hover:bg-ink hover:text-paper text-ink text-[14px] font-semibold px-4 py-3 min-h-[46px] transition-colors duration-200 ease-in-out"
+        >
+          <span>{t.contact.demoCta}</span>
+        </a>
+
+        <CopyEmailButton
+          client:visible
+          email={profile.email}
+          label={t.contact.copyEmail}
+          copiedLabel={t.contact.copied}
+        />
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 lg:border-l border-rule lg:pl-8 space-y-5">
+      <div>
+        <p class="font-mono text-[10.5px] tracking-[0.06em] text-ink-muted">{t.contact.availabilityLabel}</p>
+        <p class="font-medium text-[15px] text-ink mt-1 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-signal shrink-0" aria-hidden="true"></span>
+          {t.contact.availabilityValue}
+        </p>
+      </div>
+
+      <div>
+        <p class="font-mono text-[10.5px] tracking-[0.06em] text-ink-muted">{t.contact.locationLabel}</p>
+        <p class="text-[15px] text-ink mt-1">{profile.location}</p>
+      </div>
+
+      <div class="pt-3 border-t border-rule flex flex-col gap-2.5 font-mono text-[12.5px]">
+        <a href={`mailto:${profile.email}`} class="text-ink hover:text-signal transition-colors duration-200 ease-in-out">
+          {profile.email}
+        </a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-signal transition-colors duration-200 ease-in-out">
+          linkedin.com/in/erick83 ↗
+        </a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-signal transition-colors duration-200 ease-in-out">
+          github.com/erick83 ↗
+        </a>
+        <a href={profile.cvUrl} download="Erick-Lopez-CV.pdf" class="text-signal font-semibold hover:underline mt-1">
+          {t.contact.downloadCv} ↓
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

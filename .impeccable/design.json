@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T02:52:09Z",
+  "title": "Design System: Erick López — Engineering Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Calibrated Signal Orange",
+        "canonical": "#e04f26",
+        "tonalRamp": ["#3a1106", "#5c1d0b", "#832b11", "#aa3817", "#c9411b", "#e04f26", "#ee7b58", "#f7c4b3"]
+      },
+      "signal-hover": {
+        "role": "primary",
+        "displayName": "Signal Orange Deep",
+        "canonical": "#c9411b",
+        "tonalRamp": ["#330f05", "#521909", "#76250f", "#9b3113", "#c9411b", "#de5a34", "#ec8b6d", "#f7c9ba"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Anodized Paper",
+        "canonical": "#e6e6e3",
+        "tonalRamp": ["#242422", "#3f3f3c", "#5e5e59", "#7f7f7a", "#a2a29d", "#c5c5c0", "#e6e6e3", "#f6f6f4"]
+      },
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Light Specification Sheet",
+        "canonical": "#efefec",
+        "tonalRamp": ["#262624", "#42423f", "#61615d", "#83837e", "#a7a7a2", "#cbcbc6", "#efefec", "#f9f9f7"]
+      },
+      "paper-muted": {
+        "role": "neutral",
+        "displayName": "Muted Paper Stock",
+        "canonical": "#dcdcd7",
+        "tonalRamp": ["#222220", "#3d3d39", "#5b5b55", "#7b7b74", "#9e9e97", "#c0c0b9", "#dcdcd7", "#f2f2ef"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Charcoal Ink",
+        "canonical": "#16171a",
+        "tonalRamp": ["#16171a", "#26282e", "#3b3e47", "#535763", "#707584", "#9297a5", "#bcc0ca", "#e6e8ec"]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Slate Graphite",
+        "canonical": "#45484f",
+        "tonalRamp": ["#1d1f22", "#2f3237", "#45484f", "#5e626b", "#7a7f89", "#9ba0a9", "#c2c5cb", "#e8eaed"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Technical Grey",
+        "canonical": "#5b5e66",
+        "tonalRamp": ["#1f2024", "#323439", "#464950", "#5b5e66", "#787c85", "#999da6", "#c1c4ca", "#e8e9ec"]
+      },
+      "ink-spec": {
+        "role": "neutral",
+        "displayName": "Drafting Note Grey",
+        "canonical": "#6f6f6c",
+        "tonalRamp": ["#232322", "#393937", "#52524f", "#6f6f6c", "#8c8c89", "#aba9a6", "#cccbc9", "#ededeb"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Standard Hairline Rule",
+        "canonical": "#c5c7c2",
+        "tonalRamp": ["#212220", "#3a3c39", "#565853", "#747670", "#949790", "#b2b4ae", "#c5c7c2", "#eceee9"]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#9fa29c",
+        "tonalRamp": ["#1f201e", "#363834", "#50524d", "#6d7069", "#8a8d87", "#9fa29c", "#c6c8c3", "#eceeea"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#262626", "#454545", "#666666", "#888888", "#aaaaaa", "#cccccc", "#ebebeb", "#ffffff"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary hero masthead name (Erick López) only; 46px base, 56px lg, 67px xl."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Top-level section titles (Projects, Experience, Stack, Contact); 34px base, 42px md."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project card headings, corporate role companies, and architecture diagram headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Summaries, experience highlights (max 68ch), hero lead (max 38ch), and contact copy (max 54ch)."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "Monospace indices (01–06) with tabular-nums, stack tags, dates, filter tabs, and diagram codes."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-spec",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Standard mechanical easing curve for transitions across the system."
+      },
+      {
+        "name": "view-transition",
+        "value": "320ms ease-in-out",
+        "purpose": "Astro View Transitions between home showcase and project case studies."
+      },
+      {
+        "name": "accordion-expand",
+        "value": "300ms ease-in-out",
+        "purpose": "Grid row height transition for index rows 03–06."
+      },
+      {
+        "name": "chevron-rotate",
+        "value": "260ms ease-in-out",
+        "purpose": "180deg rotation of the signal-orange accordion chevron."
+      },
+      {
+        "name": "parallax-transform",
+        "value": "180ms ease-out",
+        "purpose": "GPU-composited scroll parallax smoothing for hero schematic plates (disabled under prefers-reduced-motion)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "container-max", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-visibility signal-orange CTA used once per key decision zone (hero and contact).",
+      "html": "<a href=\"#projects\" class=\"ds-btn-primary\"><span>VIEW CASE STUDIES</span><span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--color-signal, #e04f26); color: #ffffff; font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; font-weight: 600; padding: 10px 20px; min-height: 46px; border: none; border-radius: 0; text-decoration: none; cursor: pointer; transition: background-color 200ms ease-in-out; } .ds-btn-primary:hover { background: var(--color-signal-hover, #c9411b); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-signal, #e04f26); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Outline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Rectilinear hairline outline button that inverts to graphite ink on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><span>OPEN CASE STUDY</span><span aria-hidden=\"true\">→</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: var(--color-paper, #e6e6e3); color: var(--color-ink, #16171a); font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; padding: 10px 16px; min-height: 44px; border: 1px solid var(--color-ink, #16171a); border-radius: 0; cursor: pointer; transition: background-color 200ms ease-in-out, color 200ms ease-in-out; } .ds-btn-secondary:hover { background: var(--color-ink, #16171a); color: var(--color-paper, #e6e6e3); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-signal, #e04f26); outline-offset: 2px; }"
+    },
+    {
+      "name": "Copy Email Button",
+      "kind": "button",
+      "refersTo": "button-copy-active",
+      "description": "Interactive monospace clipboard button that shifts to solid signal orange when copied.",
+      "html": "<div class=\"ds-copy-group\"><button type=\"button\" class=\"ds-btn-copy\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"0\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg><span>COPY EMAIL</span></button><button type=\"button\" class=\"ds-btn-copy ds-btn-copy--copied\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg><span>COPIED</span></button></div>",
+      "css": ".ds-copy-group { display: flex; flex-wrap: wrap; gap: 12px; } .ds-btn-copy { display: inline-flex; align-items: center; gap: 10px; background: var(--color-paper-light, #efefec); color: var(--color-ink, #16171a); border: 1px solid var(--color-ink, #16171a); border-radius: 0; padding: 12px 16px; min-height: 46px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; cursor: pointer; transition: all 200ms ease-in-out; } .ds-btn-copy:hover { background: var(--color-ink, #16171a); color: var(--color-paper, #e6e6e3); } .ds-btn-copy--copied, .ds-btn-copy--copied:hover { background: var(--color-signal, #e04f26); border-color: var(--color-signal, #e04f26); color: #ffffff; } .ds-btn-copy:focus-visible { outline: 2px solid var(--color-signal, #e04f26); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Tab Bar",
+      "kind": "chip",
+      "refersTo": "filter-tab-active",
+      "description": "Squared monospace category filter tabs with a signal-orange active indicator dot.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-tab ds-tab--active\"><span class=\"ds-tab-dot\" aria-hidden=\"true\"></span>ALL (6)</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">OFFLINE-FIRST</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">POS &amp; ERP</button></div>",
+      "css": ".ds-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--color-rule, #c5c7c2); } .ds-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.02em; background: rgba(239, 239, 236, 0.6); color: var(--color-ink-secondary, #45484f); border: 1px solid var(--color-rule, #c5c7c2); border-radius: 0; cursor: pointer; transition: background-color 200ms ease-in-out, color 200ms ease-in-out, border-color 200ms ease-in-out; } .ds-tab:hover { border-color: var(--color-ink, #16171a); color: var(--color-ink, #16171a); } .ds-tab--active, .ds-tab--active:hover { background: var(--color-ink, #16171a); border-color: var(--color-ink, #16171a); color: var(--color-paper, #e6e6e3); } .ds-tab-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--color-signal, #e04f26); } .ds-tab:focus-visible { outline: 2px solid var(--color-signal, #e04f26); outline-offset: 2px; }"
+    },
+    {
+      "name": "Specification Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat 0px tonal showcase card separated by hairline borders with a circular status dot.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><div><h3 class=\"ds-card-title\"><span class=\"ds-card-idx\">01</span>MedTrack.ve</h3><p class=\"ds-card-tag\">Offline-first multi-tenant clinical SaaS</p></div><span class=\"ds-dot\" aria-hidden=\"true\"></span></div><p class=\"ds-card-stack\">Go · Angular 21 · PostgreSQL RLS · SQLite WAL</p></article>",
+      "css": ".ds-card { border: 1px solid var(--color-rule, #c5c7c2); background: rgba(239, 239, 236, 0.45); border-radius: 0; padding: 18px 20px; transition: border-color 200ms ease-in-out; } .ds-card:hover { border-color: var(--color-ink, #16171a); } .ds-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; } .ds-card-title { margin: 0; font-family: 'Cairo', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--color-ink, #16171a); } .ds-card-idx { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: var(--color-ink-muted, #5b5e66); margin-right: 6px; font-variant-numeric: tabular-nums; } .ds-card-tag { margin: 4px 0 0; font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; color: var(--color-ink-secondary, #45484f); } .ds-card-stack { margin: 12px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--color-ink-muted, #5b5e66); } .ds-dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--color-signal, #e04f26); margin-top: 6px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Specification Header Bar",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Sticky single-row navigation bar anchored beneath the fixed 4px signal-orange stripe.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-nav-stripe\" aria-hidden=\"true\"></div><div class=\"ds-nav-inner\"><a href=\"#\" class=\"ds-nav-brand\">ERICK LÓPEZ</a><nav class=\"ds-nav-links\"><a href=\"#projects\">Projects</a><a href=\"#experience\">Experience</a><a href=\"#contact\">Contact</a></nav><div class=\"ds-nav-locale\"><a href=\"#\" class=\"ds-locale-active\">EN</a><span class=\"ds-locale-sep\">/</span><a href=\"#\">ES</a></div></div></header>",
+      "css": ".ds-nav { position: relative; background: rgba(230, 230, 227, 0.95); border-bottom: 1px solid var(--color-rule, #c5c7c2); } .ds-nav-stripe { height: 4px; background: var(--color-signal, #e04f26); } .ds-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 24px; } .ds-nav-brand { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; color: var(--color-ink, #16171a); text-decoration: none; } .ds-nav-links { display: flex; gap: 28px; } .ds-nav-links a { font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; font-weight: 500; color: var(--color-ink, #16171a); text-decoration: none; transition: color 200ms ease-in-out; } .ds-nav-links a:hover { color: var(--color-signal, #e04f26); } .ds-nav-locale { display: flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; } .ds-nav-locale a { color: var(--color-ink-muted, #5b5e66); text-decoration: none; padding: 4px; } .ds-nav-locale a:hover { color: var(--color-ink, #16171a); } .ds-locale-active { color: var(--color-ink, #16171a) !important; font-weight: 700; text-decoration: underline !important; text-decoration-color: var(--color-signal, #e04f26) !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px; } .ds-locale-sep { color: var(--color-rule-strong, #9fa29c); }"
+    },
+    {
+      "name": "Architecture Diagram Plate",
+      "kind": "custom",
+      "refersTo": "diagram-node-dark",
+      "description": "Three-variant technical schematic node plate with corner crosshairs (accent, dark core, default).",
+      "html": "<div class=\"ds-diag\"><span class=\"ds-cross ds-cross-tl\" aria-hidden=\"true\"></span><span class=\"ds-cross ds-cross-tr\" aria-hidden=\"true\"></span><div class=\"ds-diag-grid\"><div class=\"ds-node ds-node--accent\"><span class=\"ds-node-tag ds-node-tag--accent\">EXPO APP</span><p class=\"ds-node-title\">Driver Mobile</p><p class=\"ds-node-detail\">Background GPS · PoD photo/PIN</p></div><div class=\"ds-arrow\" aria-hidden=\"true\">→</div><div class=\"ds-node ds-node--dark\"><span class=\"ds-node-tag ds-node-tag--dark\">CORE API</span><p class=\"ds-node-title\">Go Backend + /ws</p><p class=\"ds-node-detail\">JWT RBAC · FCM · WhatsApp</p></div><div class=\"ds-arrow\" aria-hidden=\"true\">→</div><div class=\"ds-node\"><span class=\"ds-node-tag\">SPATIAL DB</span><p class=\"ds-node-title\">PostgreSQL + PostGIS</p><p class=\"ds-node-detail\">Orders, routes &amp; zones</p></div></div></div>",
+      "css": ".ds-diag { position: relative; border: 1px solid var(--color-rule, #c5c7c2); background: var(--color-paper-light, #efefec); padding: 24px; } .ds-cross { position: absolute; width: 14px; height: 14px; pointer-events: none; } .ds-cross::before, .ds-cross::after { content: ''; position: absolute; background: var(--color-rule-strong, #9fa29c); opacity: 0.7; } .ds-cross::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); } .ds-cross::after { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); } .ds-cross-tl { top: 6px; left: 6px; } .ds-cross-tr { top: 6px; right: 6px; } .ds-diag-grid { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; } .ds-node { flex: 1 1 150px; border: 1px solid rgba(159, 162, 156, 0.75); background: var(--color-paper, #e6e6e3); color: var(--color-ink, #16171a); padding: 14px; border-radius: 0; } .ds-node--accent { border-color: rgba(224, 79, 38, 0.7); } .ds-node--dark { background: var(--color-ink, #16171a); border-color: var(--color-ink, #16171a); color: var(--color-paper, #e6e6e3); } .ds-node-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--color-ink-muted, #5b5e66); text-transform: uppercase; } .ds-node-tag--accent { color: var(--color-signal, #e04f26); } .ds-node-tag--dark { color: rgba(230, 230, 227, 0.7); } .ds-node-title { margin: 8px 0 0; font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.25; } .ds-node-detail { margin: 6px 0 0; font-family: 'Hanken Grotesk', sans-serif; font-size: 12.5px; color: var(--color-ink-secondary, #45484f); line-height: 1.45; } .ds-node--dark .ds-node-detail { color: rgba(230, 230, 227, 0.8); } .ds-arrow { display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--color-signal, #e04f26); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Precision Specification Manual",
+    "overview": "Inspired by Braun and Dieter Rams industrial documentation printed on warm anodized matte-grey stock, this portfolio treats software architecture with the clarity of a calibrated hardware booklet. Every section is divided by crisp 1px hairline rules rather than floating shadows or rounded card boxes, giving technical recruiters and engineering leads an uncluttered surface where system guarantees, real screenshots, and corporate history read immediately.\n\nThe palette holds almost the entire viewport in quiet neutral tones—warm matte grey paper, pale specification sheet highlights, and deep graphite charcoal ink—so that a single calibrated signal orange carries instant authority. Typography pairs the geometric authority of Cairo for headings with the readable neutrality of Hanken Grotesk for prose and JetBrains Mono for indices, stack metadata, and system coordinates.\n\nMotion is restrained and mechanical: Astro View Transitions glide between home and case studies over 320ms (`ease-in-out`), scroll-linked parallax plates shift subtly on GPU transforms, and index accordions expand via CSS grid rows. Everything respects `prefers-reduced-motion: reduce` by removing parallax offsets and transition durations while keeping all content visible by default.",
+    "keyCharacteristics": [
+      "Warm anodized matte-grey paper canvas paired with graphite charcoal ink and zero decorative shadows.",
+      "Single calibrated signal-orange accent strictly reserved for the 4px top edge stripe, active status indicators, focus rings, and primary CTAs.",
+      "Sharp 0px rectilinear geometry across every container, button, tab, and diagram node, punctuated only by tiny circular status dots.",
+      "Crisp 1px hairline rules and subtle corner registration crosshairs organizing an asymmetric 12-column specification grid.",
+      "Trimmed, portrait-free industrial hierarchy pairing Cairo display type, Hanken Grotesk body copy, and tabular JetBrains Mono metadata."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Ration Rule",
+        "body": "Signal orange (`colors.signal`) never acts as a decorative section background or ambient wash; it appears strictly as the 4px top edge stripe, active indicators, focus rings, directional diagram markers, and primary action buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Ink Hierarchy Rule",
+        "body": "All non-accent contrast is resolved between graphite charcoal ink and warm matte paper tiers (`paper-muted`, `paper`, `paper-light`). No blue, green, purple, or secondary semantic hues are introduced.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Index Rule",
+        "body": "Every numeric index (`01`–`06`), employment period, and counter uses JetBrains Mono with `tabular-nums` so vertical columns stay rigidly aligned across viewport widths.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Zero `box-shadow` utilities are used anywhere in the system. Separation relies on tonal paper stepping and `1px` hairline rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reserve `#e04f26` strictly for the 4px top edge stripe, active indicators, focus rings, directional diagram markers, and primary CTA buttons (The Signal Ration Rule).",
+      "Do keep every container, button, tab, tag, and diagram node strictly sharp (`0px` border radius), allowing `9999px` only for tiny `6px–10px` status dots.",
+      "Do use `1px` hairline rules (`#c5c7c2` and `#9fa29c`) and tonal paper stepping (`#dcdcd7`, `#e6e6e3`, `#efefec`) instead of shadows to separate sections and panels (The Flat-By-Default Rule).",
+      "Do apply `tabular-nums` with JetBrains Mono on all project indices (`01–06`), dates, and schematic codes (The Tabular Index Rule).",
+      "Do maintain `44px` minimum interactive touch targets on mobile navigation links and buttons, plus `prefers-reduced-motion: reduce` overrides for parallax and view transitions."
+    ],
+    "donts": [
+      "Don't add drop shadows, ambient glows, gradients, or rounded corners (`>= 4px`) to cards, buttons, tabs, or inputs.",
+      "Don't introduce secondary accent colors (blues, greens, purples) for badges, success states, or diagram nodes; even the copied email state uses `#e04f26`.",
+      "Don't flood large hero sections or card backgrounds with signal orange; keep the canvas warm matte grey paper (`#e6e6e3`).",
+      "Don't bypass `2px solid #e04f26` `:focus-visible` outlines or rely on low-contrast text below WCAG AA."
+    ]
+  }
+}

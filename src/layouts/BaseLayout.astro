@@ -1,0 +1,166 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { translations, type Locale, getHomePath, getAlternateLocalePath } from '../data/i18n';
+import { profile } from '../data/profile';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description } = Astro.props;
+const t = translations[locale];
+const pageTitle = title ? `${title} — Erick López` : t.metaTitle;
+const pageDesc = description || t.metaDescription;
+const currentPath = Astro.url.pathname;
+const enUrl = getAlternateLocalePath(currentPath, 'en');
+const esUrl = getAlternateLocalePath(currentPath, 'es');
+const homeUrl = getHomePath(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="theme-color" content="#e6e6e3" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:type" content="website" />
+    <link rel="preload" href="/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
+  </head>
+  <body class="bg-paper text-ink antialiased min-h-screen flex flex-col">
+    <!-- Thin calibrated signal-orange top edge stripe -->
+    <div class="fixed top-0 left-0 right-0 h-[4px] bg-signal z-50" aria-hidden="true"></div>
+
+    <!-- Single-row specification navigation -->
+    <header class="sticky top-[4px] z-40 bg-paper/95 backdrop-blur-[4px] border-b border-rule">
+      <div class="w-full max-w-[1440px] mx-auto px-5 md:px-7 h-[64px] md:h-[70px] flex items-center justify-between gap-4">
+        <a href={homeUrl} class="flex items-baseline gap-3 group shrink-0 min-h-[44px] items-center">
+          <span class="font-display font-bold text-[19px] md:text-[21px] tracking-[-0.02em] text-ink uppercase">
+            Erick López
+          </span>
+          <span class="hidden lg:inline font-mono text-[11px] tracking-[0.04em] text-ink-muted">
+            {t.nav.sysTag}
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 lg:gap-9" aria-label={locale === 'es' ? 'Navegación principal' : 'Primary navigation'}>
+          <a href={`${homeUrl}#projects`} class="text-[14px] font-medium text-ink hover:text-signal transition-colors duration-200 ease-in-out py-2">
+            {t.nav.projects}
+          </a>
+          <a href={`${homeUrl}#experience`} class="text-[14px] font-medium text-ink hover:text-signal transition-colors duration-200 ease-in-out py-2">
+            {t.nav.experience}
+          </a>
+          <a href={`${homeUrl}#stack`} class="text-[14px] font-medium text-ink hover:text-signal transition-colors duration-200 ease-in-out py-2">
+            {t.nav.stack}
+          </a>
+          <a href={`${homeUrl}#contact`} class="text-[14px] font-medium text-ink hover:text-signal transition-colors duration-200 ease-in-out py-2">
+            {t.nav.contact}
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 md:gap-4 shrink-0">
+          <div class="flex items-center font-mono text-[12px] tracking-[0.03em]" role="group" aria-label={locale === 'es' ? 'Cambiar idioma' : 'Switch language'}>
+            <a
+              href={enUrl}
+              hreflang="en"
+              class={`px-1.5 py-2 min-h-[44px] inline-flex items-center transition-colors duration-200 ease-in-out ${
+                locale === 'en' ? 'text-ink font-bold underline decoration-signal decoration-2' : 'text-ink-muted hover:text-ink'
+              }`}
+              aria-current={locale === 'en' ? 'page' : undefined}
+            >
+              EN
+            </a>
+            <span class="text-rule-strong px-0.5" aria-hidden="true">/</span>
+            <a
+              href={esUrl}
+              hreflang="es"
+              class={`px-1.5 py-2 min-h-[44px] inline-flex items-center transition-colors duration-200 ease-in-out ${
+                locale === 'es' ? 'text-ink font-bold underline decoration-signal decoration-2' : 'text-ink-muted hover:text-ink'
+              }`}
+              aria-current={locale === 'es' ? 'page' : undefined}
+            >
+              ES
+            </a>
+          </div>
+
+          <a
+            href={profile.cvUrl}
+            download="Erick-Lopez-CV.pdf"
+            class="inline-flex items-center gap-2 border border-ink/70 bg-paper-light/60 hover:bg-ink hover:text-paper text-ink text-[13px] font-medium px-3.5 py-2 min-h-[40px] transition-colors duration-200 ease-in-out whitespace-nowrap"
+          >
+            <span>{t.nav.downloadCv}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact mobile navigation strip -->
+      <nav class="flex md:hidden items-center justify-between px-5 border-t border-rule/80 bg-paper/95 text-[13px] font-medium overflow-x-auto" aria-label={locale === 'es' ? 'Navegación móvil' : 'Mobile navigation'}>
+        <a href={`${homeUrl}#projects`} class="py-2.5 px-1 min-h-[44px] inline-flex items-center text-ink hover:text-signal shrink-0">
+          {t.nav.projects}
+        </a>
+        <a href={`${homeUrl}#experience`} class="py-2.5 px-1 min-h-[44px] inline-flex items-center text-ink hover:text-signal shrink-0">
+          {t.nav.experience}
+        </a>
+        <a href={`${homeUrl}#stack`} class="py-2.5 px-1 min-h-[44px] inline-flex items-center text-ink hover:text-signal shrink-0">
+          {t.nav.stack}
+        </a>
+        <a href={`${homeUrl}#contact`} class="py-2.5 px-1 min-h-[44px] inline-flex items-center text-ink hover:text-signal shrink-0">
+          {t.nav.contact}
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <footer class="border-t border-rule bg-paper-muted/40 mt-auto">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-7 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[13px] text-ink-secondary">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
+          <span class="font-display font-bold text-ink tracking-[-0.01em]">ERICK LÓPEZ</span>
+          <span class="font-mono text-[11px] text-ink-muted">{t.footer.rights}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] text-ink-muted">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-signal transition-colors duration-200 ease-in-out">
+            LinkedIn ↗
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hover:text-signal transition-colors duration-200 ease-in-out">
+            GitHub ↗
+          </a>
+          <a href={`mailto:${profile.email}`} class="hover:text-signal transition-colors duration-200 ease-in-out">
+            {profile.email}
+          </a>
+          <span>{t.footer.builtWith}</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import { initParallax, initAccordions } from '../scripts/parallax';
+
+      let cleanupParallax: (() => void) | undefined;
+
+      function setup() {
+        if (cleanupParallax) {
+          cleanupParallax();
+          cleanupParallax = undefined;
+        }
+        cleanupParallax = initParallax();
+        initAccordions();
+      }
+
+      setup();
+      document.addEventListener('astro:page-load', setup);
+    </script>
+  </body>
+</html>
