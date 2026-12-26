@@ -167,60 +167,67 @@ export default function ArchitectureDiagram({ kind, locale }: Props) {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-rule px-2">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.06em] text-ink-muted">{spec.code}</p>
+          <p className="font-mono text-[12px] tracking-[0.05em] text-ink-muted">{spec.code}</p>
           <h3 className="font-display font-bold text-[18px] md:text-[20px] text-ink mt-0.5">{spec.heading}</h3>
         </div>
-        <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.05em] text-ink-secondary border border-rule bg-paper px-2.5 py-1 self-start sm:self-center">
-          <span className="w-2 h-2 rounded-full bg-signal" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.02em] text-ink-secondary border border-rule bg-paper px-2.5 py-1 self-start sm:self-center">
+          <span className="w-2 h-2 rounded-full bg-signal shrink-0" aria-hidden="true" />
           {spec.flowLabel}
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 px-2 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-7 px-2 items-stretch">
         {spec.columns.map((col, colIdx) => (
           <div key={colIdx} className="flex flex-col gap-4 relative">
             {col.map((node) => (
               <div
                 key={node.id}
-                className={`border p-4 flex-1 flex flex-col justify-between transition-colors duration-200 ease-in-out ${
+                className={`relative border p-4 flex-1 flex flex-col justify-between transition-colors duration-200 ease-in-out ${
                   node.dark
                     ? 'bg-ink border-ink text-paper'
                     : node.accent
-                      ? 'bg-paper border-signal/70 text-ink'
+                      ? 'bg-paper border-signal/80 text-ink'
                       : 'bg-paper border-rule-strong/70 text-ink'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span
-                    className={`font-mono text-[10px] tracking-[0.06em] uppercase ${
-                      node.dark ? 'text-paper/70' : node.accent ? 'text-signal' : 'text-ink-muted'
+                    className={`font-mono text-[12px] font-medium tracking-[0.04em] uppercase ${
+                      node.dark ? 'text-paper/80' : node.accent ? 'text-ink' : 'text-ink-muted'
                     }`}
                   >
                     {node.tag}
                   </span>
-                  {node.accent && <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />}
+                  {node.accent && <span className="w-2 h-2 rounded-full bg-signal shrink-0" aria-hidden="true" />}
                 </div>
                 <p className={`font-display font-bold text-[16px] leading-snug ${node.dark ? 'text-paper' : 'text-ink'}`}>
                   {node.title}
                 </p>
-                <p className={`text-[12.5px] leading-relaxed mt-1.5 ${node.dark ? 'text-paper/80' : 'text-ink-secondary'}`}>
+                <p className={`text-[13px] leading-relaxed mt-1.5 ${node.dark ? 'text-paper/85' : 'text-ink-secondary'}`}>
                   {node.detail}
                 </p>
+
+                {colIdx < spec.columns.length - 1 && (
+                  <span
+                    className="hidden md:flex items-center justify-center absolute -right-[22px] top-1/2 -translate-y-1/2 font-mono text-[14px] font-bold text-ink select-none z-10"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                )}
               </div>
             ))}
+
             {colIdx < spec.columns.length - 1 && (
-              <div
-                className="hidden md:flex items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 font-mono text-[14px] text-signal select-none z-10"
-                aria-hidden="true"
-              >
-                →
+              <div className="flex md:hidden items-center justify-center py-0.5 font-mono text-[15px] font-bold text-ink select-none" aria-hidden="true">
+                ↓
               </div>
             )}
           </div>
         ))}
       </div>
 
-      <p className="font-mono text-[11px] text-ink-muted mt-6 pt-3 border-t border-rule/80 px-2">
+      <p className="font-mono text-[12px] text-ink-muted mt-6 pt-3 border-t border-rule/80 px-2">
         {spec.footerNote}
       </p>
     </div>

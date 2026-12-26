@@ -32,7 +32,7 @@ Combines proven enterprise delivery (Fleetr, Develative/Copefrut, Jooycar, PDVSA
 ## Capabilities and Constraints
 
 - Dedicated Case Study route for each of the 6 consolidated `bisync` applications:
-  1. **MedTrack.ve** (consolidating `health`, `medical-web`, `medical-clinica`, `odontologia`) — offline-first multi-tenant clinical SaaS. Public site: `https://medtrack.ve`.
+  1. **MedTrack** (consolidating `health`, `medical-web`, `medical-clinica`, `odontologia`) — offline-first multi-tenant clinical SaaS. Public site: `https://medtrack.bisync.dev/`.
   2. **Bisync POS & ERP** (consolidating `simple-pos`, `pos-web`, `erp`) — local-first P2P dual-currency POS & backoffice ERP. Public site: `https://pos.bisync.dev`.
   3. **Bisync Rest & Food** (`restorant-pos`) — local-first P2P restaurant POS with BOM/recipes. Private repo (demo on request).
   4. **TeLoLlevo** (`telollevo`) — real-time motorcycle delivery platform with PostGIS, Redis, WebSockets, and Expo mobile apps. Private repo (demo on request).
@@ -47,13 +47,13 @@ Combines proven enterprise delivery (Fleetr, Develative/Copefrut, Jooycar, PDVSA
 
 - Name: **Erick López** — Senior Full-Stack Engineer | Technical Lead.
 - Location: Punto Fijo, Falcón, Venezuela.
-- Verified public links: `erick83@gmail.com`, `https://www.linkedin.com/in/erick83`, `https://github.com/erick83`, `https://medtrack.ve`, `https://pos.bisync.dev`.
+- Verified public links: `erick83@gmail.com`, `https://www.linkedin.com/in/erick83`, `https://github.com/erick83`, `https://medtrack.bisync.dev/`, `https://pos.bisync.dev`, `https://fleetr.com`, `https://jooycar.com/`.
 - Product suite name: **BISync** (for the 6 showcased applications).
 
 ## Evidence on Hand
 
 - ATS CV PDF: `C:\Users\Erick\Downloads\Curriculum Vitae - Erick López ATS.pdf` (to be copied to `public/Erick-Lopez-CV.pdf`).
-- Verified real screenshots for **MedTrack.ve**: `..\bisync\medical-web\src\assets\hero-agenda-teaser.png`, `ref-clinica.png`, `ref-consulta.png`, `ref-especialidades.png`.
+- Verified real screenshots for **MedTrack**: `..\bisync\medical-web\src\assets\hero-agenda-teaser.png`.
 - Verified real screenshots for **Bisync POS**: `..\bisync\pos-web\src\assets\screens\caja.png` (`.webp`), `inventario.png` (`.webp`).
 - Technical documentation and git histories for all 6 consolidated `bisync` applications in `..\bisync`.
 - **Absences (do not fabricate):** No personal portrait photo; no exported screenshots for Bisync Rest & Food, TeLoLlevo, BI-Sync System, or BISync Laundry (to be represented with authored architectural system diagrams); no public phone number; no public source repos for commercial `bisync` apps.

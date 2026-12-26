@@ -45,7 +45,7 @@ export const projects: ProjectItem[] = [
   {
     slug: 'medtrack',
     index: '01',
-    title: 'MedTrack.ve',
+    title: 'MedTrack',
     tagline: {
       en: 'Offline-First Clinical SaaS',
       es: 'SaaS Clínico Offline-First',
@@ -62,7 +62,7 @@ export const projects: ProjectItem[] = [
       es: 'Creador y Arquitecto Full-Stack Principal',
     },
     consolidates: ['health', 'medical-web', 'medical-clinica', 'odontologia'],
-    liveUrl: 'https://medtrack.ve',
+    liveUrl: 'https://medtrack.bisync.dev/',
     isPrivate: true,
     plateSrc: '/assets/plates/card-01-plate.png',
     diagramKind: 'medtrack',
@@ -74,8 +74,8 @@ export const projects: ProjectItem[] = [
           es: 'Interfaz real de producción: agenda clínica de citas y flujo diario de consultas',
         },
         alt: {
-          en: 'MedTrack.ve clinical agenda interface',
-          es: 'Interfaz de agenda clínica de MedTrack.ve',
+          en: 'MedTrack clinical agenda interface',
+          es: 'Interfaz de agenda clínica de MedTrack',
         },
       },
     ],

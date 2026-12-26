@@ -14,6 +14,8 @@ export default {
         'rule-strong': '#9fa29c',
         signal: '#e04f26',
         'signal-hover': '#c9411b',
+        'signal-fill': '#c43e18',
+        'signal-fill-hover': '#a83312',
       },
       fontFamily: {
         display: ['"Cairo"', '"Hanken Grotesk"', 'sans-serif'],

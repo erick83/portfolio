@@ -1,5 +1,12 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import type { ProjectCategory } from '../data/projects';
+
+export interface MiniTopology {
+  left: string;
+  center: string;
+  right: string;
+}
 
 interface FilterCardItem {
   slug: string;
@@ -15,6 +22,7 @@ interface FilterCardItem {
   badgeText: string;
   thumbSrc?: string;
   thumbAlt?: string;
+  topology?: MiniTopology;
 }
 
 interface Props {
@@ -33,6 +41,7 @@ interface Props {
 
 export default function ProjectFilter({ items, labels }: Props) {
   const [active, setActive] = useState<'all' | ProjectCategory>('all');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const tabs: { id: 'all' | ProjectCategory; label: string }[] = [
     { id: 'all', label: labels.all },
@@ -44,20 +53,44 @@ export default function ProjectFilter({ items, labels }: Props) {
 
   const visible = active === 'all' ? items : items.filter((item) => item.categories.includes(active));
 
+  function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
+    let nextIdx = idx;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabs.length - 1;
+    else return;
+
+    e.preventDefault();
+    setActive(tabs[nextIdx].id);
+    tabRefs.current[nextIdx]?.focus();
+  }
+
   return (
     <div>
-      {/* Filter tabs */}
-      <div className="flex flex-wrap items-center gap-2 pb-6 mb-8 border-b border-rule" role="tablist" aria-label="Filter projects">
-        {tabs.map((tab) => {
+      {/* Filter tabs: single-row horizontal scroll on mobile, wrapping on md+ */}
+      <div
+        className="flex flex-nowrap overflow-x-auto md:flex-wrap items-center gap-2 pb-4 mb-8 border-b border-rule"
+        role="tablist"
+        aria-label="Filter projects"
+      >
+        {tabs.map((tab, idx) => {
           const isSelected = active === tab.id;
           return (
             <button
               key={tab.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
+              id={`tab-${tab.id}`}
               type="button"
               role="tab"
               aria-selected={isSelected}
+              aria-controls="projects-tabpanel"
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => setActive(tab.id)}
-              className={`px-3.5 py-2 min-h-[40px] font-mono text-[12px] tracking-[0.02em] border transition-colors duration-200 ease-in-out cursor-pointer ${
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
+              className={`px-3.5 py-2.5 min-h-[44px] shrink-0 font-mono text-[12px] tracking-[0.02em] border transition-colors duration-200 ease-in-out cursor-pointer ${
                 isSelected
                   ? 'border-ink bg-ink text-paper'
                   : 'border-rule bg-paper-light/60 text-ink-secondary hover:border-ink hover:text-ink'
@@ -71,7 +104,12 @@ export default function ProjectFilter({ items, labels }: Props) {
       </div>
 
       {/* Filtered specification list */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div
+        id="projects-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`tab-${active}`}
+        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+      >
         {visible.map((item) => (
           <article
             key={item.slug}
@@ -99,34 +137,56 @@ export default function ProjectFilter({ items, labels }: Props) {
                   />
                 </a>
               ) : (
-                <div className="border-b border-rule/80 bg-paper px-5 py-6 flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] tracking-[0.04em] text-ink-muted uppercase">{item.badgeText}</span>
-                  <span className="font-mono text-[11px] text-ink-secondary">{item.primaryStack}</span>
-                </div>
+                <a
+                  href={item.href}
+                  className="block border-b border-rule/80 bg-paper px-5 py-8 md:py-10 hover:bg-paper-muted/40 transition-colors duration-200 ease-in-out"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="font-mono text-[12px] tracking-[0.03em] text-ink-muted uppercase">
+                      {item.badgeText}
+                    </span>
+                    <span className="w-2 h-2 rounded-full bg-signal shrink-0" aria-hidden="true" />
+                  </div>
+                  {item.topology && (
+                    <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 font-mono text-[12px]">
+                      <div className="border border-rule-strong/80 bg-paper-light px-2.5 py-2 text-center text-ink truncate">
+                        {item.topology.left}
+                      </div>
+                      <span className="text-ink-muted" aria-hidden="true">→</span>
+                      <div className="border border-ink bg-ink px-2.5 py-2 text-center text-paper truncate">
+                        {item.topology.center}
+                      </div>
+                      <span className="text-ink-muted" aria-hidden="true">→</span>
+                      <div className="border border-rule-strong/80 bg-paper-light px-2.5 py-2 text-center text-ink truncate">
+                        {item.topology.right}
+                      </div>
+                    </div>
+                  )}
+                </a>
               )}
 
               <div className="p-5 md:p-6">
-                <p className="text-[14.5px] leading-relaxed text-ink-secondary">{item.summary}</p>
-                <p className="font-mono text-[11.5px] text-ink-muted mt-4">{item.primaryStack}</p>
+                <p className="text-[14.5px] leading-relaxed text-ink-secondary max-w-[65ch]">{item.summary}</p>
+                <p className="font-mono text-[12px] text-ink-muted mt-4">{item.primaryStack}</p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 md:px-6 py-4 border-t border-rule/80 bg-paper/60">
               <a
                 href={item.href}
-                className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-ink hover:text-signal transition-colors duration-200 ease-in-out"
+                className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-ink hover:text-signal-fill transition-colors duration-200 ease-in-out min-h-[36px]"
               >
                 <span>{labels.openCaseStudy}</span>
                 <span aria-hidden="true">→</span>
               </a>
 
-              <div className="flex items-center gap-3 font-mono text-[11px]">
+              <div className="flex items-center gap-3 font-mono text-[12px]">
                 {item.liveUrl ? (
                   <a
                     href={item.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-signal hover:underline"
+                    className="text-ink font-semibold underline decoration-signal decoration-2 hover:text-signal-fill transition-colors duration-200 ease-in-out"
                   >
                     {labels.liveSite} ↗
                   </a>

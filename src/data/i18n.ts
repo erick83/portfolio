@@ -44,6 +44,7 @@ export interface Translations {
     stackLabel: string;
     consolidationLabel: string;
     challengeTitle: string;
+    topologyTitle: string;
     architectureTitle: string;
     decisionsTitle: string;
     guaranteesTitle: string;
@@ -52,6 +53,8 @@ export interface Translations {
     prevProject: string;
     nextProject: string;
     requestWalkthrough: string;
+    mailtoHint: string;
+    walkthroughSubjectPrefix: string;
   };
   experience: {
     sectionTitle: string;
@@ -131,7 +134,8 @@ export const translations: Record<Locale, Translations> = {
       stackLabel: 'Primary Stack',
       consolidationLabel: 'Consolidates',
       challengeTitle: 'Problem & Operational Context',
-      architectureTitle: 'System Architecture',
+      topologyTitle: 'System Topology',
+      architectureTitle: 'Architectural Overview',
       decisionsTitle: 'Key Engineering Decisions',
       guaranteesTitle: 'Technical Guarantees',
       galleryTitle: 'Production Screenshots',
@@ -140,6 +144,8 @@ export const translations: Record<Locale, Translations> = {
       prevProject: 'Previous System',
       nextProject: 'Next System',
       requestWalkthrough: 'Request Architecture Walkthrough',
+      mailtoHint: 'Opens email client · erick83@gmail.com',
+      walkthroughSubjectPrefix: 'Walkthrough / Demo Request',
     },
     experience: {
       sectionTitle: 'Corporate Experience',
@@ -219,7 +225,8 @@ export const translations: Record<Locale, Translations> = {
       stackLabel: 'Stack Principal',
       consolidationLabel: 'Consolida',
       challengeTitle: 'Problema y Contexto Operativo',
-      architectureTitle: 'Arquitectura del Sistema',
+      topologyTitle: 'Topología del Sistema',
+      architectureTitle: 'Resumen de Arquitectura',
       decisionsTitle: 'Decisiones Clave de Ingeniería',
       guaranteesTitle: 'Garantías Técnicas',
       galleryTitle: 'Capturas de Producción',
@@ -228,6 +235,8 @@ export const translations: Record<Locale, Translations> = {
       prevProject: 'Sistema Anterior',
       nextProject: 'Siguiente Sistema',
       requestWalkthrough: 'Solicitar Recorrido Técnico',
+      mailtoHint: 'Abre tu cliente de correo · erick83@gmail.com',
+      walkthroughSubjectPrefix: 'Solicitud de Recorrido / Demo',
     },
     experience: {
       sectionTitle: 'Experiencia Corporativa',

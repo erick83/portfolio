@@ -68,6 +68,8 @@
   --color-rule-strong: #9fa29c;
   --color-signal: #e04f26;
   --color-signal-hover: #c9411b;
+  --color-signal-fill: #c43e18;
+  --color-signal-fill-hover: #a83312;
   --ease-spec: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -127,33 +129,34 @@ a {
   animation-timing-function: ease-in-out;
 }
 
-/* Subtle crosshair registration marks */
-.reg-cross {
-  position: relative;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-}
-.reg-cross::before,
-.reg-cross::after {
-  content: "";
-  position: absolute;
-  background-color: var(--color-rule-strong);
-  opacity: 0.7;
-}
-.reg-cross::before {
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  transform: translateY(-50%);
-}
-.reg-cross::after {
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  transform: translateX(-50%);
+@layer components {
+  /* Subtle crosshair registration marks (positioned via utility classes) */
+  .reg-cross {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+  }
+  .reg-cross::before,
+  .reg-cross::after {
+    content: "";
+    position: absolute;
+    background-color: var(--color-rule-strong);
+    opacity: 0.7;
+  }
+  .reg-cross::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+  .reg-cross::after {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: translateX(-50%);
+  }
 }
 
 /* Parallax layers smoothly transition on GPU */

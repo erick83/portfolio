@@ -3,6 +3,7 @@ import type { Locale } from './i18n';
 export interface ExperienceItem {
   id: string;
   company: string;
+  url?: string;
   location: Record<Locale, string>;
   role: Record<Locale, string>;
   period: Record<Locale, string>;
@@ -98,15 +99,38 @@ export const profile = {
   ] satisfies SkillGroup[],
   experience: [
     {
+      id: 'copefrut',
+      company: 'Develative (Client: Copefrut)',
+      location: { en: 'Chile (Remote)', es: 'Chile (Remoto)' },
+      role: {
+        en: 'Senior Full-Stack Engineer',
+        es: 'Ingeniero Full-Stack Senior',
+      },
+      period: { en: 'Aug 2025 – Nov 2026', es: 'Ago 2025 – Nov 2026' },
+      highlights: {
+        en: [
+          'Maintain and evolve an enterprise ecosystem of 4 integrated applications supporting commercial fruit export operations across web, backend microservices, and mobile.',
+          'Implemented Clean Architecture REST APIs in Node.js/TypeScript with SQL Server, asynchronous Puppeteer PDF processing via Azure Queues, and automated WhatsApp Business API alerts.',
+          'Scaled a React Native (Expo) app with offline-first Redux persistence, GPS-tracked field visits, media capture, deep linking, and Azure AD B2C SSO (OAuth2 + PKCE).',
+        ],
+        es: [
+          'Mantengo y evoluciono un ecosistema empresarial de 4 aplicaciones integradas para operaciones comerciales de exportación frutícola en web, microservicios y móvil.',
+          'Implementé APIs REST bajo Clean Architecture en Node.js/TypeScript con SQL Server, generación asíncrona de PDF con Puppeteer vía Azure Queues y alertas automáticas por WhatsApp Business API.',
+          'Escalé una app React Native (Expo) con persistencia offline-first en Redux, visitas de campo con GPS, captura multimedia, deep linking y SSO vía Azure AD B2C (OAuth2 + PKCE).',
+        ],
+      },
+      stack: ['Node.js', 'TypeScript', 'Clean Architecture', 'SQL Server', 'Azure Queues', 'React Native (Expo)', 'Azure AD B2C'],
+    },
+    {
       id: 'fleetr',
       company: 'Fleetr Fleet Management Solutions',
+      url: 'https://fleetr.com',
       location: { en: 'Remote', es: 'Remoto' },
       role: {
         en: 'Senior Full-Stack Engineer / Frontend Specialist',
         es: 'Ingeniero Full-Stack Senior / Especialista Frontend',
       },
-      period: { en: 'Mar 2023 – Present', es: 'Mar 2023 – Presente' },
-      current: true,
+      period: { en: 'Mar 2023 – Nov 2026', es: 'Mar 2023 – Nov 2026' },
       highlights: {
         en: [
           'Engineered the flagship vehicle & driver GPS tracking application in Angular 21 integrating Leaflet, Mapbox, Google Maps, and ArcGIS with clustering, geofences, and trip replay.',
@@ -124,32 +148,9 @@ export const profile = {
       stack: ['Angular 21', 'React 19', 'TypeScript', 'Node.js', 'WebSockets', 'Mapbox / Leaflet', 'AWS ECS / CDK'],
     },
     {
-      id: 'copefrut',
-      company: 'Develative (Client: Copefrut)',
-      location: { en: 'Chile (Remote)', es: 'Chile (Remoto)' },
-      role: {
-        en: 'Senior Full-Stack Engineer',
-        es: 'Ingeniero Full-Stack Senior',
-      },
-      period: { en: 'Aug 2025 – Present', es: 'Ago 2025 – Presente' },
-      current: true,
-      highlights: {
-        en: [
-          'Maintain and evolve an enterprise ecosystem of 4 integrated applications supporting commercial fruit export operations across web, backend microservices, and mobile.',
-          'Implemented Clean Architecture REST APIs in Node.js/TypeScript with SQL Server, asynchronous Puppeteer PDF processing via Azure Queues, and automated WhatsApp Business API alerts.',
-          'Scaled a React Native (Expo) app with offline-first Redux persistence, GPS-tracked field visits, media capture, deep linking, and Azure AD B2C SSO (OAuth2 + PKCE).',
-        ],
-        es: [
-          'Mantengo y evoluciono un ecosistema empresarial de 4 aplicaciones integradas para operaciones comerciales de exportación frutícola en web, microservicios y móvil.',
-          'Implementé APIs REST bajo Clean Architecture en Node.js/TypeScript con SQL Server, generación asíncrona de PDF con Puppeteer vía Azure Queues y alertas automáticas por WhatsApp Business API.',
-          'Escalé una app React Native (Expo) con persistencia offline-first en Redux, visitas de campo con GPS, captura multimedia, deep linking y SSO vía Azure AD B2C (OAuth2 + PKCE).',
-        ],
-      },
-      stack: ['Node.js', 'TypeScript', 'Clean Architecture', 'SQL Server', 'Azure Queues', 'React Native (Expo)', 'Azure AD B2C'],
-    },
-    {
       id: 'jooycar',
       company: 'Jooycar',
+      url: 'https://jooycar.com/',
       location: { en: 'Chile (Remote)', es: 'Chile (Remoto)' },
       role: {
         en: 'Technical Lead · Frontend Developer',
@@ -237,5 +238,5 @@ export const profile = {
       },
       stack: ['PHP (Laravel)', 'PostgreSQL', 'SAP HR', 'Enterprise Systems'],
     },
-  ] satisfies ExperienceItem[],
+  ] as ExperienceItem[],
 };

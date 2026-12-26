@@ -4,6 +4,7 @@ import { translations, type Locale, getHomePath, getProjectPath } from '../data/
 import { profile } from '../data/profile';
 import { getAdjacentProjects, type ProjectItem } from '../data/projects';
 import ArchitectureDiagram from './ArchitectureDiagram';
+import CopyEmailButton from './CopyEmailButton';
 
 import medtrackAgendaImg from '../assets/projects/medtrack/hero-agenda-teaser.png';
 import posCajaImg from '../assets/projects/bisync-pos/caja.png';
@@ -39,7 +40,7 @@ const resolvedScreenshots = project.screenshots
     )
   : [];
 
-const demoSubject = encodeURIComponent(`Walkthrough / Demo Request: ${project.title} — BISync`);
+const demoSubject = encodeURIComponent(`${t.projects.walkthroughSubjectPrefix}: ${project.title} — BISync`);
 const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
 ---
 
@@ -70,50 +71,59 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
         <p class="text-[19px] md:text-[21px] text-ink-secondary mt-2">{project.tagline[locale]}</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        {project.liveUrl && (
+      <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-signal-fill hover:bg-signal-fill-hover text-white text-[14px] font-semibold px-5 py-3 min-h-[46px] transition-colors duration-200 ease-in-out"
+            >
+              <span>{t.projects.liveSite}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 bg-signal hover:bg-signal-hover text-white text-[14px] font-semibold px-5 py-3 min-h-[46px] transition-colors duration-200 ease-in-out"
+            href={demoMailto}
+            class={`inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-3 min-h-[46px] transition-colors duration-200 ease-in-out border ${
+              project.liveUrl
+                ? 'border-ink bg-paper text-ink hover:bg-ink hover:text-paper'
+                : 'border-signal-fill bg-signal-fill text-white hover:bg-signal-fill-hover'
+            }`}
           >
-            <span>{t.projects.liveSite}</span>
-            <span aria-hidden="true">↗</span>
+            <span>{t.projects.requestWalkthrough}</span>
+            <span aria-hidden="true">→</span>
           </a>
-        )}
-        <a
-          href={demoMailto}
-          class={`inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-3 min-h-[46px] transition-colors duration-200 ease-in-out border ${
-            project.liveUrl
-              ? 'border-ink bg-paper text-ink hover:bg-ink hover:text-paper'
-              : 'border-signal bg-signal text-white hover:bg-signal-hover'
-          }`}
-        >
-          <span>{t.projects.requestWalkthrough}</span>
-          <span aria-hidden="true">→</span>
-        </a>
+          <CopyEmailButton
+            client:visible
+            email={profile.email}
+            label={t.contact.copyEmail}
+            copiedLabel={t.contact.copied}
+          />
+        </div>
+        <span class="font-mono text-[12px] text-ink-muted">{t.projects.mailtoHint}</span>
       </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-6 font-mono text-[12px]">
       <div>
-        <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.roleLabel}</p>
+        <p class="text-[12px] tracking-[0.04em] uppercase text-ink-muted">{t.projects.roleLabel}</p>
         <p class="text-ink mt-1 font-sans text-[14px] font-medium">{project.role[locale]}</p>
       </div>
       <div>
-        <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.statusLabel}</p>
+        <p class="text-[12px] tracking-[0.04em] uppercase text-ink-muted">{t.projects.statusLabel}</p>
         <p class="text-ink mt-1 font-sans text-[14px] font-medium">
           {project.liveUrl ? `${t.projects.liveSite} · ${t.projects.privateRepo}` : t.projects.privateRepo}
         </p>
       </div>
       <div>
-        <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.stackLabel}</p>
+        <p class="text-[12px] tracking-[0.04em] uppercase text-ink-muted">{t.projects.stackLabel}</p>
         <p class="text-ink mt-1">{project.primaryStack}</p>
       </div>
       {project.consolidates && project.consolidates.length > 0 && (
         <div>
-          <p class="text-[10.5px] tracking-[0.06em] uppercase text-ink-muted">{t.projects.consolidationLabel}</p>
+          <p class="text-[12px] tracking-[0.04em] uppercase text-ink-muted">{t.projects.consolidationLabel}</p>
           <p class="text-ink-secondary mt-1">{project.consolidates.join(' · ')}</p>
         </div>
       )}
@@ -126,7 +136,7 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
       <div>
         <div class="flex items-center justify-between gap-4 mb-5">
           <h2 class="font-display font-bold text-[24px] md:text-[28px] text-ink">{t.projects.galleryTitle}</h2>
-          <span class="font-mono text-[11px] text-ink-muted border border-rule px-2.5 py-1 bg-paper-light">
+          <span class="font-mono text-[12px] text-ink-muted border border-rule px-2.5 py-1 bg-paper-light">
             {t.projects.screenshotBadge}
           </span>
         </div>
@@ -142,7 +152,7 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
                   loading="lazy"
                 />
               </div>
-              <figcaption class="px-4 py-3 border-t border-rule font-mono text-[11.5px] text-ink-secondary">
+              <figcaption class="px-4 py-3 border-t border-rule font-mono text-[12px] text-ink-secondary">
                 {shot.caption}
               </figcaption>
             </figure>
@@ -154,13 +164,13 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
     {project.diagramKind && (
       <div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-          <h2 class="font-display font-bold text-[24px] md:text-[28px] text-ink">{t.projects.architectureTitle}</h2>
-          <span class="font-mono text-[11px] text-ink-muted border border-rule px-2.5 py-1 bg-paper-light self-start">
+          <h2 class="font-display font-bold text-[24px] md:text-[28px] text-ink">{t.projects.topologyTitle}</h2>
+          <span class="font-mono text-[12px] text-ink-muted border border-rule px-2.5 py-1 bg-paper-light self-start">
             {t.projects.diagramBadge}
           </span>
         </div>
         <ArchitectureDiagram kind={project.diagramKind} locale={locale} />
-        <p class="font-mono text-[11px] text-ink-muted mt-3">{t.projects.diagramNote}</p>
+        <p class="font-mono text-[12px] text-ink-muted mt-3">{t.projects.diagramNote}</p>
       </div>
     )}
   </section>
@@ -179,7 +189,7 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
       </div>
 
       <div class="border border-rule bg-paper-light/50 p-5 md:p-6">
-        <h3 class="font-mono text-[11.5px] font-bold uppercase tracking-[0.05em] text-ink mb-4">
+        <h3 class="font-mono text-[12px] font-bold uppercase tracking-[0.04em] text-ink mb-4">
           {t.projects.guaranteesTitle}
         </h3>
         <ul class="space-y-2.5 text-[14.5px] leading-relaxed text-ink-secondary">
@@ -208,7 +218,7 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
       </div>
 
       <div class="mt-8 pt-6 border-t border-rule">
-        <h3 class="font-mono text-[11px] font-bold uppercase tracking-[0.05em] text-ink-muted mb-3">
+        <h3 class="font-mono text-[12px] font-bold uppercase tracking-[0.04em] text-ink-muted mb-3">
           {t.projects.stackLabel}
         </h3>
         <div class="flex flex-wrap gap-2">
@@ -228,8 +238,8 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
       href={getProjectPath(locale, prev.slug)}
       class="group border border-rule bg-paper-light/40 hover:border-ink p-5 transition-colors duration-200 ease-in-out flex flex-col gap-1"
     >
-      <span class="font-mono text-[11px] text-ink-muted">← {t.projects.prevProject}</span>
-      <span class="font-display font-bold text-[20px] text-ink group-hover:text-signal transition-colors duration-200 ease-in-out">
+      <span class="font-mono text-[12px] text-ink-muted">← {t.projects.prevProject}</span>
+      <span class="font-display font-bold text-[20px] text-ink group-hover:text-signal-fill transition-colors duration-200 ease-in-out">
         {prev.index} {prev.title}
       </span>
     </a>
@@ -238,8 +248,8 @@ const demoMailto = `mailto:${profile.email}?subject=${demoSubject}`;
       href={getProjectPath(locale, next.slug)}
       class="group border border-rule bg-paper-light/40 hover:border-ink p-5 transition-colors duration-200 ease-in-out flex flex-col gap-1 sm:items-end sm:text-right"
     >
-      <span class="font-mono text-[11px] text-ink-muted">{t.projects.nextProject} →</span>
-      <span class="font-display font-bold text-[20px] text-ink group-hover:text-signal transition-colors duration-200 ease-in-out">
+      <span class="font-mono text-[12px] text-ink-muted">{t.projects.nextProject} →</span>
+      <span class="font-display font-bold text-[20px] text-ink group-hover:text-signal-fill transition-colors duration-200 ease-in-out">
         {next.index} {next.title}
       </span>
     </a>

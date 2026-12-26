@@ -33,7 +33,7 @@ export default function CopyEmailButton({ email, label, copiedLabel }: CopyEmail
       onClick={handleCopy}
       className={`inline-flex items-center gap-2.5 border px-4 py-3 min-h-[46px] font-mono text-[12px] tracking-[0.03em] transition-all duration-200 ease-in-out cursor-pointer ${
         copied
-          ? 'border-signal bg-signal text-white'
+          ? 'border-signal-fill bg-signal-fill text-white'
           : 'border-ink bg-paper-light text-ink hover:bg-ink hover:text-paper'
       }`}
       aria-live="polite"

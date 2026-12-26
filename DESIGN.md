@@ -4,6 +4,8 @@ description: A bilingual engineering portfolio framed as a warm anodized matte-g
 colors:
   signal: "#e04f26"
   signal-hover: "#c9411b"
+  signal-fill: "#c43e18"
+  signal-fill-hover: "#a83312"
   paper: "#e6e6e3"
   paper-light: "#efefec"
   paper-muted: "#dcdcd7"
@@ -59,13 +61,13 @@ spacing:
   section-lg: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.signal}"
+    backgroundColor: "{colors.signal-fill}"
     textColor: "{colors.white}"
     rounded: "{rounded.none}"
     padding: "10px 20px"
     height: "46px"
   button-primary-hover:
-    backgroundColor: "{colors.signal-hover}"
+    backgroundColor: "{colors.signal-fill-hover}"
     textColor: "{colors.white}"
   button-secondary:
     backgroundColor: "{colors.paper}"
